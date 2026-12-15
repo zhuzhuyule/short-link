@@ -2,6 +2,7 @@
 import { BloggerIcon, GitHubIcon, GmailIcon, MastodonIcon, TelegramIcon, XIcon } from 'vue3-simple-icons'
 
 const { title, email, telegram, blog, twitter, mastodon, github } = useAppConfig()
+const route = useRoute()
 </script>
 
 <template>
@@ -20,6 +21,12 @@ const { title, email, telegram, blog, twitter, mastodon, github } = useAppConfig
       >
         &copy; {{ new Date().getFullYear() }} Products of HTML.ZONE
       </a>
+      <span
+        v-if="route.path === '/'"
+        class="mt-4 inline-flex flex-wrap items-center gap-x-3 text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l sm:border-gray-200 sm:mt-0 [&_a]:hover:text-gray-700 dark:[&_a]:hover:text-gray-300"
+      >
+        <a href="https://simafri.com/" rel="sponsored">Hosted by Simafri</a>
+      </span>
       <span
         class="inline-flex justify-center mt-4 space-x-5 sm:ml-auto sm:mt-0 sm:justify-start"
       >
